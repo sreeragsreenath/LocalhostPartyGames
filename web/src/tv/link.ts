@@ -266,7 +266,7 @@ export async function push() {
     const update: HostUpdate = { everyone: stateFor(null), phones: {} };
     for (const [id, phone] of phones) {
       // Known players are included even before they are heard from, so a refresh of the TV goes unnoticed.
-      if (phone.name || Date.now() - phone.seen < 60_000) update.phones[id] = stateFor(phone);
+      if (phone.name || phone.error || Date.now() - phone.seen < 60_000) update.phones[id] = stateFor(phone);
     }
     const response = await fetch('/api/host', { method: 'POST', body: JSON.stringify(update) });
     if (!response.ok) throw new Error(`The server answered ${response.status}`);

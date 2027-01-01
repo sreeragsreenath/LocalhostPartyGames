@@ -177,3 +177,20 @@ test('phones and the TV say when the server is gone', async ({ party }) => {
   await expect(phone.locator('main')).toContainText('Lost the party', { timeout: 20_000 });
   await expect(party.tv.locator('#start .jwho')).toContainText('The server has stopped', { timeout: 20_000 });
 });
+
+test('a reset right after a refresh still reaches every phone', async ({ party }) => {
+  const { tv } = party;
+  await party.openTv();
+  const phone = await party.joinPhone('Maya');
+  for (let i = 0; i < 3; i++) {
+    await tv.reload();
+    await tv.locator('#start .rsa').click();
+    await tv.locator('#start .rsa').click();
+    await expect(phone.locator('main')).toContainText('New game! Tap Join to play.');
+    // The phone must wait for its player, and not join again by itself.
+    await phone.waitForTimeout(4000);
+    await expect(tv.locator('#ros')).not.toContainText('Maya');
+    await phone.getByRole('button', { name: 'Join' }).click();
+    await expect(tv.locator('#ros')).toContainText('Maya');
+  }
+});
