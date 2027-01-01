@@ -1,0 +1,29 @@
+2026 PARTY GAMES ON YOUR WI-FI
+
+You need one laptop (Mac or Windows) on the same Wi-Fi as the phones.
+Connect it to the TV. Nothing needs installing.
+
+MAC
+1. Unzip this folder.
+2. Open the Terminal app (press Command + Space, type Terminal).
+3. Type:  perl   then a space. Do not press Enter yet.
+4. Drag the file server.pl from this folder into the Terminal window, then press Enter.
+
+WINDOWS
+1. Right-click the zip and choose Extract All.
+2. Open the folder and double-click start-windows.bat
+3. If Windows warns you, choose More info, then Run anyway.
+4. If the firewall asks, allow it on private networks.
+
+THEN
+The game opens in the laptop's browser. Everyone scans the QR code on the TV,
+types a name and taps Join. Press Shuffle teams, then Let's play.
+
+Keep the Terminal or black window open, and stop the laptop from sleeping.
+
+PHONES CANNOT CONNECT?
+- Put the phone and laptop on the same Wi-Fi, not the guest network.
+- Turn off any VPN, and switch off mobile data if the page will not load.
+- Type the address exactly as shown, starting with http://
+
+Photo credits are on the games page.

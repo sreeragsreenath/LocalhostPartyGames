@@ -1,0 +1,16 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: tests/smoke.sh perl server.pl
+      - run: git archive --format=zip --prefix=LocalhostPartyGames/ -o LocalhostPartyGames.zip HEAD
+      - run: gh release create "$GITHUB_REF_NAME" LocalhostPartyGames.zip --verify-tag --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}
