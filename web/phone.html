@@ -1,55 +1,15 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Party buzzer</title><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-:root{--ink:#35062c;--y:#ffc21a;--a:#1557d6;--b:#d3202f}*{box-sizing:border-box}html,body{height:100%}
-body{margin:0;background:var(--y);color:var(--ink);font:600 18px/1.35 system-ui,sans-serif;display:flex;flex-direction:column;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-header{background:var(--ink);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:10px}body.A header{background:var(--a)}body.B header{background:var(--b)}
-main{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px;justify-content:center;max-width:560px;width:100%;margin:auto}
-h1{font-size:30px;line-height:1.15;margin:0;text-align:center;font-weight:900}p{margin:0;text-align:center}
-button,input{font:inherit;border:0;border-radius:18px;min-height:64px;width:100%;padding:12px 18px}
-button{background:#fffaf0;color:var(--ink);font-weight:800;font-size:21px;text-align:left;box-shadow:0 5px 0 #d18b00}button.c{text-align:center;background:var(--ink);color:#fff;box-shadow:none}
-button.on{background:var(--ink);color:#fff;box-shadow:none}button.yes{background:#0f8a43;color:#fff;box-shadow:none}button.bad{opacity:.5;box-shadow:none}button.red{background:#c81e1e}button.grn{background:#0f8a43}
-input{font-size:22px;text-align:center;-webkit-user-select:text;user-select:text}.pic{width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto;border:5px solid var(--ink);display:block}ul{margin:0;padding-left:1.2em}li{margin-bottom:10px}header img{width:28px;height:28px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px;border:2px solid #fff}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two button{font-size:17px;text-align:center}.big{font-size:22vw;line-height:1;font-weight:900;text-align:center}.ban{background:var(--ink);color:#fff;border-radius:12px;padding:8px;font-size:20px;text-align:center}
-</style></head><body><header><span id="h1">Party buzzer</span><span id="h2"></span></header><input id="f" type="file" accept="image/*" capture="user" hidden><main id="m"></main>
-<script>
-const $=i=>document.getElementById(i),M=$('m');let id,name='',q=[],last='',st={},pick=-1,pq=0,fails=0;
-try{id=localStorage.pid;name=localStorage.pname||''}catch(e){}if(!id){id='p'+Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.pid=id}catch(e){}}
-/* profile pictures: a cropped selfie or a drawn face, 96px, kept on this device */
-function avFace(){const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),R=Math.random,P=a=>a[R()*a.length|0],el=(a,b,r,s,f)=>{x.fillStyle=f;x.beginPath();x.ellipse(a,b,r,s,0,0,7);x.fill()};
-x.fillStyle=P(['#ffc21a','#3fe0d0','#ff8fb8','#8fc4ff','#b79bff','#8be08b','#ff9f5a']);x.fillRect(0,0,96,96);const sk=P(['#ffdcc0','#f3c19a','#d99e6e','#b57a4c','#8a5633','#5e3a22']),h=P(['#1b1216','#3b2314','#7a4320','#d99a2b','#c8401f','#e0e0ea','#e0115f','#4b2bd0']),st=R()*5|0,top=P(['#e0115f','#1557d6','#0f8a43','#ff7a1a','#35062c']);
-if(st===1)el(48,56,31,34,h);if(st===2){el(20,62,12,24,h);el(76,62,12,24,h)}el(48,104,36,26,top);x.fillStyle=sk;x.fillRect(40,66,16,16);el(48,48,24,27,sk);el(24,50,5,7,sk);el(72,50,5,7,sk);
-x.fillStyle=h;x.beginPath();if(st===4){for(let i=0;i<7;i++)el(26+i*7.4,26-Math.sin(i/6*3.14)*9,9,9,h)}else{x.arc(48,42,25,Math.PI,0);x.quadraticCurveTo(60+R()*10,26+R()*8,48,31);x.quadraticCurveTo(34,34,23,42);x.fill()}
-const e=R()*4|0;if(e===0){x.strokeStyle='#201018';x.lineWidth=3;for(const a of[38,58]){x.beginPath();x.arc(a,51,4.5,Math.PI,0);x.stroke()}}else for(const a of[38,58]){el(a,49,4.6,5.4,'#fff');el(a+1,50,2.6,3.2,'#201018')}
-if(e===2){x.strokeStyle='#201018';x.lineWidth=2.6;for(const a of[38,58]){x.beginPath();x.arc(a,49,8.5,0,7);x.stroke()}x.beginPath();x.moveTo(46.5,49);x.lineTo(49.5,49);x.stroke()}if(e===3){x.fillStyle='#201018';x.fillRect(27,43,19,12);x.fillRect(50,43,19,12);x.fillRect(40,44,16,4)}
-x.fillStyle=x.strokeStyle='#8a1f2f';x.lineWidth=3;x.beginPath();if(R()<.5){x.arc(48,59,8,0,Math.PI);x.fill()}else{x.arc(48,57,9,.25,Math.PI-.25);x.stroke()}
-const t=R()*4|0;if(t===0){x.fillStyle=top;x.beginPath();x.moveTo(30,25);x.lineTo(50,-2);x.lineTo(68,25);x.fill();el(50,3,5,5,'#fff')}if(t===1){x.fillStyle='#ffc21a';x.strokeStyle='#8a5a00';x.lineWidth=1.5;x.beginPath();x.moveTo(28,25);x.lineTo(26,6);x.lineTo(38,15);x.lineTo(48,2);x.lineTo(58,15);x.lineTo(70,6);x.lineTo(68,25);x.closePath();x.fill();x.stroke()}
-return c.toDataURL('image/jpeg',.85)}
-function avPhoto(f,ok,no){const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(i.naturalWidth,i.naturalHeight),x=c.getContext('2d');x.imageSmoothingQuality='high';x.translate(96,0);x.scale(-1,1);/* mirror the selfie */x.drawImage(i,(i.naturalWidth-s)/2,(i.naturalHeight-s)/2.4,s,s,0,0,96,96);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.82))};i.onerror=()=>{URL.revokeObjectURL(u);no()};i.src=u}
-
-let pic='';try{pic=localStorage.ppic||''}catch(e){}if(!pic)pic=avFace();const keepPic=()=>{try{localStorage.ppic=pic}catch(e){}};let sent=0,ed=0,want='';const keepName=v=>{name=v;try{localStorage.pname=v}catch(e){}};
-const setPic=d=>{pic=d;keepPic();document.querySelectorAll('.mypic').forEach(i=>i.src=d);if(st.n){sent=Date.now();send({t:'av',d})}};
-$('f').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)avPhoto(f,setPic,()=>alert2())};const alert2=()=>{M.append(el('p','That picture did not open. Try another.'))};
-const picBox=()=>{const d=document.createElement('div'),i=document.createElement('img');i.className='pic mypic';i.src=pic;i.alt='Your picture';d.append(i);const t=document.createElement('div');t.className='two';t.style.marginTop='12px';t.append(el('button','Take a selfie','',()=>$('f').click()),el('button','New face','',()=>setPic(avFace())));d.append(t);return d};
-const el=(t,x,c,f)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;if(f)e.onclick=f;return e};
-const send=o=>{q.push(o);poll()};let hi=0,on=0;
-async function poll(){if(on)return;on=1;const o=q.shift()||(st.n===null&&name&&Date.now()-hi>3000&&!st.err?(hi=Date.now(),{t:'hi',n:name}):{});
-try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000),r=await fetch('/p?id='+id,{method:'POST',body:JSON.stringify(o),signal:c.signal});st=await r.json();clearTimeout(t);fails=0}catch(e){fails++;if(o.t)q.unshift(o)}on=0;draw();if(q.length)setTimeout(poll,30)}
-function draw(){if(fails>4){last='';M.replaceChildren(el('h1','Lost the party'),el('p','Check that you are on the same Wi-Fi as the TV computer.'));return}
-if(st.n===undefined){if(!last){M.replaceChildren(el('p','Waiting for the TV screen...'))}return}
-if(ed&&(st.x!=='wait'||!st.n||(want&&st.n.toLowerCase()===want.toLowerCase())))ed=0;if(st.n&&!ed&&!q.length&&name!==st.n)keepName(st.n);
-document.body.className=st.i===0?'A':st.i===1?'B':'';if(st.n&&!st.a&&Date.now()-sent>3000){sent=Date.now();q.push({t:'av',d:pic})}const hk=st.n+'|'+st.i;if($('h1').dataset.k!==hk){$('h1').dataset.k=hk;$('h1').textContent='';if(st.n){const i=document.createElement('img');i.className='mypic';i.src=pic;i.alt='';$('h1').append(i)}$('h1').append(st.n?st.n+(st.i>=0?' · '+st.tn[st.i]:''):'Party buzzer')}$('h2').textContent=st.i>=0?`You ${st.me} · Team ${st.s[st.i]}`:'';
-if(st.x==='vote'&&pq!==st.q){pq=st.q;pick=-1}if(st.x==='vote'&&st.y>=0&&pick<0)pick=st.y;
-const L=$('left');if(L&&st.l!==undefined)L.textContent=st.x==='vote'?`${st.l}s left, ${st.p} point${st.p>1?'s':''}`:st.l;
-const key=!st.n||ed?JSON.stringify({x:'form',ed,err:st.err||''}):JSON.stringify({...st,err:0,a:0,l:0,s:0,me:0,p:0,pick,y:st.x==='res'||st.x==='guess'?st.y:0});if(key===last)return;const was=last&&JSON.parse(last).x;last=key;
-if(!st.n||ed){const i=document.createElement('input');i.maxLength=16;i.placeholder='Your name';i.setAttribute('aria-label','Your name');i.value=name;i.autocomplete='off';const f=()=>{const v=i.value.replace(/[\n,;<>]/g,' ').replace(/\s+/g,' ').trim();if(!v)return;want=v;if(!ed)keepName(v);hi=Date.now();st.err='';send({t:'hi',n:v})};i.onkeydown=e=>{if(e.key==='Enter')f()};M.replaceChildren(el('h1',ed?'Change your name':'Join the party'),...(ed?[]:[picBox()]),i,el('button',ed?'Save':'Join','c',f));if(ed)M.append(el('button','Cancel','',()=>{ed=0;draw()}));if(st.err)M.append(el('p',st.err));return}
-if(st.x==='rules'){const u=document.createElement('ul');st.r.forEach(x=>u.append(el('li',x)));M.replaceChildren(el('h1',st.m),u,el('p','Starting soon. Watch the TV.'));return}
-if(st.x==='vote'){const l=el('p','');l.id='left';M.replaceChildren(el('h1',st.t),l,...st.o.map((t,k)=>el('button','ABCD'[k]+'  '+t,pick===k?'on':'',()=>{pick=k;send({t:'v',q:st.q,o:k});draw()})),el('p',pick<0?'Tap your answer':'Locked in. Tap another to change it.'));l.textContent=`${st.l}s left, ${st.p} point${st.p>1?'s':''}`;if(was!=='vote'&&navigator.vibrate)navigator.vibrate(60);return}
-if(st.x==='res'){const ok=st.y===st.k;M.replaceChildren(el('h1',st.y<0?'You did not vote':ok?`Right! +${st.w} for you`:'Not this time'),...st.o.map((t,k)=>el('button',t,k===st.k?'yes':'bad')),el('p',`Your team gets +${st.tp}`));if(navigator.vibrate)navigator.vibrate(ok?[40,60,40]:200);return}
-const act=a=>()=>send({t:'a',a,n:st.cn});
-if(st.x==='go'){M.replaceChildren(el('h1',"You're up!"),el('p',st.m),el('button','Start 60 seconds','c',act('go')));if(navigator.vibrate)navigator.vibrate(200);return}
-if(st.x==='card'){const l=el('p',st.l,'');l.id='left';l.style.fontSize='34px';M.replaceChildren(l,el('h1',st.c[0]),...st.c.slice(1).map(x=>el('div',x,'ban')),...(st.mine?[...(st.auto?[el('p','Your team is voting on their phones')]:[el('button','Got it','c grn',act('ok'))]),el('button','Skip','c',act('skip'))]:[el('p','If they say a banned word:'),el('button','Buzz!','c red',act('buzz'))]));return}
-if(st.x==='guess'){const l=el('p',st.l);l.id='left';l.style.fontSize='34px';M.replaceChildren(l,el('h1','What is it?'),...st.o.map((t,k)=>el('button',t,st.y===k?'on':'',()=>{st.y=k;draw();send({t:'a',a:'g',n:st.cn,o:k})})),el('p',`${st.vn} of ${st.of} voted`));return}
-if(st.x==='ny'){const l=el('div',st.l<61?st.l:'','big');if(st.l<61)l.id='left';M.replaceChildren(el('h1','Almost 2027!'),l);if(st.l>60)last='';return}
-if(st.x==='hny'){M.replaceChildren(el('h1','Happy New Year 2027!'),el('p','Cheers, everyone!'));if(navigator.vibrate)navigator.vibrate([80,60,80,60,300]);return}
-M.replaceChildren(el('h1',st.m));if(st.m==='Look at the TV'||st.i===undefined)M.append(picBox(),el('button','Change my name','',()=>{ed=1;want='';st.err='';draw()}));if(st.i>=0)M.append(el('p',`${st.tn[0]} ${st.s[0]}, ${st.tn[1]} ${st.s[1]}`))}
-setInterval(poll,800);poll();document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
-</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Party buzzer</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="data:,">
+  </head>
+  <body>
+    <header><span id="h1">Party buzzer</span><span id="h2"></span></header>
+    <input id="f" type="file" accept="image/*" capture="user" hidden>
+    <main id="m"></main>
+    <script type="module" src="/src/phone/main.ts"></script>
+  </body>
+</html>

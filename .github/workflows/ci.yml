@@ -1,31 +1,29 @@
 name: CI
 on:
   push:
-    branches: [main]
+    branches: [main, typescript]
   pull_request:
 permissions:
   contents: read
 jobs:
-  perl:
+  test:
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
-    steps:
-      - uses: actions/checkout@v4
-      - run: perl -c server.pl
-      - run: tests/smoke.sh perl server.pl
-  browser:
-    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node tests/browser.mjs
-  windows:
-    runs-on: windows-latest
-    steps:
-      - uses: actions/checkout@v4
-      - shell: bash
-        run: tests/smoke.sh powershell -NoProfile -ExecutionPolicy Bypass -File server.ps1
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright install chromium --with-deps
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-${{ matrix.os }}
+          path: playwright-report/

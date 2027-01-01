@@ -1,5 +1,15 @@
 @echo off
-title 2026 party games
+title Localhost party games
 cd /d "%~dp0"
-powershell -NoProfile -ExecutionPolicy Bypass -File server.ps1
+node -e "process.exit(parseInt(process.versions.node) >= 24 ? 0 : 1)" 2>nul
+if errorlevel 1 (
+  echo Install Node.js 24 or later from https://nodejs.org, then try again.
+  pause
+  exit /b 1
+)
+if not exist dist\index.html (
+  call npm ci
+  call npm run build
+)
+node server/index.ts
 pause

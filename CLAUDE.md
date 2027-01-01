@@ -1,48 +1,54 @@
 # LocalhostPartyGames: instructions for Claude
 
-Team party games. A laptop shows the TV page, and phones on the same Wi-Fi join by QR code. There are no dependencies and no build step.
+Team party games. A laptop shows the TV page, and phones on the same Wi-Fi join by QR code. Written in TypeScript: a Node.js server with no runtime dependencies, and pages built with Vite.
 
 ## Set up and run
 
-1. Mac or Linux: run `perl server.pl` in the background from the repository root. Windows: run `start-windows.bat`.
-2. Read the TV and phone addresses from its output. On a Mac or Windows it opens the TV page itself. On Linux, tell the user to open the TV address.
-3. Tell the user both addresses, that the server stops when this session or window closes, and that the laptop must stay awake.
+1. Check that `node --version` is 24 or later. If not, ask the user to install it from https://nodejs.org, or to let you do it.
+2. If `dist/index.html` is missing, run `npm ci` and `npm run build`. A release zip is already built.
+3. Run `npm start` in the background. It opens the TV page and prints the addresses. Add `-- --no-open` to keep the browser closed.
+4. Tell the user both addresses, that the server stops when this session or window closes, and that the laptop must stay awake.
 
-- Before starting, check whether it is already running (`lsof -nP -iTCP:8026-8036 -sTCP:LISTEN`). Do not start a second copy during a game.
+- Before starting, check whether it is already running on ports 8026 to 8036. Do not start a second copy during a game.
 - Keep only one TV page open per server. A second one takes phone messages away from the first.
-- Set `PARTY_TEST=1` to start without opening a browser tab.
-- If the Wi-Fi changes, restart the server: the phone address is worked out once, at startup. Then refresh the TV page.
+- If the Wi-Fi changes, nothing needs a restart. The TV page shows the new address within 10 seconds.
 
 ## Update
 
 1. Run `git status`. If there are local changes, show them and ask before doing anything with them.
-2. Run `git pull --ff-only`.
-3. Refresh the TV and phone pages. Restart the server only if `server.pl` or `server.ps1` changed.
+2. Run `git pull --ff-only`, `npm ci` and `npm run build`.
+3. Restart the server, then have the user refresh the TV and phone pages.
 4. If the folder came from a zip, it has no Git history. Download the latest release into a new folder instead.
 
-Players and scores are kept in the TV browser's local storage, so they survive an update on the same address and port. Never clear them or press **Reset everything** unless the user asks.
+Players and scores are kept in the TV browser's local storage, so they survive an update on the same port. Never clear them or press **Reset everything** unless the user asks.
+
+## Commands
+
+- `npm run check`: style, types, unit tests and build
+- `npm run test:e2e`: plays the games in Chrome, with simulated phones. Build first. It uses free ports, so it is safe during a game.
+- `npm run screenshots`: the same, and refreshes the pictures in `docs/`
+- `npm run package`: builds and checks the release zip
+- `npm run format`: fixes style
 
 ## Files
 
-- `server.pl` (Mac, Linux) and `server.ps1` (Windows): the same server twice. Keep their behavior identical.
-- `web/index.html`: the TV page, with all games, questions, styles and scoring.
-- `web/phone.html`: the phone page for joining, selfies, voting and secret cards.
-- `web/qrcode.js`: third-party QR library. Do not edit it.
-- `web/img`, `web/ph`, `web/fx`: quiz pictures, photos and artwork.
+- `server/app.ts`: pages and messages. `server/index.ts`: ports, addresses and opening the browser.
+- `web/src/shared/protocol.ts`: every message between phones, server and TV. Start here.
+- `web/src/tv/`: the TV page. `state.ts` is what is saved, `runtime.ts` is what is happening now, and `logic.ts` holds rules without a page.
+- `web/src/phone/`: the phone page.
+- `web/src/data/`: the questions. The first option is always the right one.
+- `web/public/`: pictures, served as they are.
 
 ## How it works
 
-- `POST /h` (laptop only): the TV page sends state for the phones and collects their messages.
-- `POST /p?id=<phone>`: a phone sends a message and gets its state back.
-- `GET /phone`, or any page request from another device: the phone page. `GET /ip`: the phone address.
-- The TV page saves to `party26`, `party26ph` and `party26adm` in local storage.
-- On a TV-shaped screen, sizes use `--u`, and `fit()` shrinks the content until nothing scrolls.
+- Twice a second, the TV page posts each phone's state to `/api/host` and gets the phones' messages back. The TV page makes every decision; the server only passes messages on.
+- Each phone posts to `/api/phone?id=...` and gets its state back.
+- Other devices can load only the phone page, so keep questions and answers out of `web/src/phone/`.
+- On a TV-shaped screen, sizes use `--u`, and `fitScreen()` shrinks the content until nothing scrolls.
 
-## Check a change
+## When changing things
 
-- Run `tests/smoke.sh perl server.pl`. It picks a free port, so it is safe during a game.
-- Run `node tests/browser.mjs` (Node 22+ and Chrome). It plays through joining, teams, voting, scores and reset, and checks the TV layout. Add `--screenshots` to refresh the README pictures in `docs/`.
-- Look at the TV page at 1920x1080 and 1280x720, and the phone page at phone width.
-- Escape anything typed by a player with `esc()` before putting it in HTML.
-- Add new pictures to `CREDITS.md`, and to `CRED` in `web/index.html` if they are photos.
-- To release, update `CHANGELOG.md` and push a `v*` tag. GitHub Actions builds the zip.
+- Escape anything a player typed with `esc()` before putting it in HTML.
+- Node runs the server files directly, so use only TypeScript syntax that can be erased, and `.ts` in imports.
+- Add new photos to `CREDITS` in `web/src/data/photos.ts` and to `CREDITS.md`.
+- To release, update `CHANGELOG.md` and the version in `package.json`, then push a matching `v*` tag. GitHub Actions tests it and publishes the zip.

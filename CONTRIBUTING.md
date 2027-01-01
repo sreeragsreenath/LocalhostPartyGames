@@ -3,14 +3,13 @@
 Bug reports, new questions and new games are welcome. Open an issue before starting a large change.
 
 1. Fork the repository and create a branch.
-2. Make the change. There is no build step: edit the files, then refresh the page.
-3. Run `tests/smoke.sh perl server.pl` and `node tests/browser.mjs`. The second needs Chrome and Node 22 or later.
-4. Open a pull request and fill in the checklist.
+2. Run `npm ci` and `npm run build`.
+3. Run `npm start` in one terminal and `npm run dev` in another, then open the address Vite prints. Pages reload as you edit.
+4. Run `npm run check` and `npm run test:e2e` before opening a pull request. The browser tests use your installed Chrome.
 
 ## Ground rules
 
-- Keep it free of dependencies. It must run with the Perl on a Mac or the PowerShell on Windows.
-- Make server changes in both `server.pl` and `server.ps1`.
+- Keep the server free of runtime dependencies.
 - Use only pictures whose license allows it, and add them to `CREDITS.md`.
 - Keep questions friendly for a mixed group.
 - Be kind and respectful. Maintainers may remove comments or contributions that are not.

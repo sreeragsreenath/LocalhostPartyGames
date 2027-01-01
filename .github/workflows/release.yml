@@ -9,8 +9,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: tests/smoke.sh perl server.pl
-      - run: git archive --format=zip --prefix=LocalhostPartyGames/ -o LocalhostPartyGames.zip HEAD
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npx playwright install chromium --with-deps
+      - run: npm run test:e2e
+      - run: npm run package
       - run: gh release create "$GITHUB_REF_NAME" LocalhostPartyGames.zip --verify-tag --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
