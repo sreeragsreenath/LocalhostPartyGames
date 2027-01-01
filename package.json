@@ -1,6 +1,6 @@
 {
   "name": "nye-party-games",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Team party games for your TV, with phones as controllers. Runs on your own Wi-Fi.",
   "private": true,
   "type": "module",

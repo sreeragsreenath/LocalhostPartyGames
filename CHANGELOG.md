@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.3.0 - 2027-01-01
 
 - Separate Music and Sound buttons on every screen, in place of Mute. The M key still turns both off and on.
 - README: how to show the game on a TV in full screen.
