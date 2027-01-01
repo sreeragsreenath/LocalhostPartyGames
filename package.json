@@ -1,16 +1,16 @@
 {
-  "name": "localhost-party-games",
-  "version": "0.1.0",
+  "name": "nye-party-games",
+  "version": "0.2.0",
   "description": "Team party games for your TV, with phones as controllers. Runs on your own Wi-Fi.",
   "private": true,
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/sreeragsreenath/LocalhostPartyGames.git"
+    "url": "git+https://github.com/sreeragsreenath/NYEPartyGames.git"
   },
-  "homepage": "https://github.com/sreeragsreenath/LocalhostPartyGames#readme",
-  "bugs": "https://github.com/sreeragsreenath/LocalhostPartyGames/issues",
+  "homepage": "https://github.com/sreeragsreenath/NYEPartyGames#readme",
+  "bugs": "https://github.com/sreeragsreenath/NYEPartyGames/issues",
   "keywords": [
     "party-game",
     "trivia",

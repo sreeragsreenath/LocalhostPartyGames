@@ -240,7 +240,12 @@ main {
   cursor: pointer;
 }
 #start h1 {
-  font-size: clamp(38px, 8vw, 84px);
+  margin: 0;
+}
+#start h1 img {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
 }
 #start > p {
   font-size: 19px;
@@ -1291,8 +1296,10 @@ fieldset .set {
     flex-direction: column;
     gap: calc(1.1 * var(--u));
   }
-  #start h1 {
-    font-size: calc(4.3 * var(--u));
+  #start h1 img {
+    width: auto;
+    max-width: 100%;
+    height: calc(11 * var(--u));
   }
   #start .sl > p:not(.row) {
     font-size: calc(1.35 * var(--u));

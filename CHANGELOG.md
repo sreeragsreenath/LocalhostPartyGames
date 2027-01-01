@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## 0.2.0 - 2027-01-01
+
+- New name: NYE Party Games, which was LocalhostPartyGames. Saved players and scores carry over.
+- A logo on the TV start page, and icons for browser tabs and phone home screens
+
 ## 0.1.0 - 2027-01-01
 
 First release.

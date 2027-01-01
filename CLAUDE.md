@@ -1,4 +1,4 @@
-# LocalhostPartyGames: instructions for Claude
+# NYE Party Games: instructions for Claude
 
 Team party games. A laptop shows the TV page, and phones on the same Wi-Fi join by QR code. Written in TypeScript: a Node.js server with no runtime dependencies, and pages built with Vite.
 
@@ -37,11 +37,12 @@ Players and scores are kept in the TV browser's local storage, so they survive a
 - `web/src/tv/`: the TV page. `state.ts` is what is saved, `runtime.ts` is what is happening now, and `logic.ts` holds rules without a page.
 - `web/src/phone/`: the phone page.
 - `web/src/data/`: the questions. The first option is always the right one.
-- `web/public/`: pictures, served as they are.
+- `web/public/`: pictures, served as they are. `logo.svg` is on the TV start page, and `icon.svg` and `touch-icon.png` are the tab and home screen icons. `docs/logo.svg` is the README version.
 
 ## How it works
 
 - Twice a second, the TV page posts each phone's state to `/api/host` and gets the phones' messages back. The TV page makes every decision; the server only passes messages on.
+- Saved data keeps its old `localhost-party-games` names, so scores survived the rename. Do not change them.
 - Each phone posts to `/api/phone?id=...` and gets its state back.
 - Other devices can load only the phone page, so keep questions and answers out of `web/src/phone/`.
 - On a TV-shaped screen, sizes use `--u`, and `fitScreen()` shrinks the content until nothing scrolls.

@@ -18,6 +18,6 @@ jobs:
       - run: npx playwright install chromium --with-deps
       - run: npm run test:e2e
       - run: npm run package
-      - run: gh release create "$GITHUB_REF_NAME" LocalhostPartyGames.zip --verify-tag --generate-notes
+      - run: gh release create "$GITHUB_REF_NAME" NYEPartyGames.zip --verify-tag --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}

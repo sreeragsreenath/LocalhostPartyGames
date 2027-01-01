@@ -1,6 +1,8 @@
-# LocalhostPartyGames
+# NYE Party Games
 
-[![CI](https://github.com/sreeragsreenath/LocalhostPartyGames/actions/workflows/ci.yml/badge.svg)](https://github.com/sreeragsreenath/LocalhostPartyGames/actions/workflows/ci.yml)
+![NYE Party Games logo: a TV showing a clock at five to midnight, with sparklers for antennas](docs/logo.svg)
+
+[![CI](https://github.com/sreeragsreenath/NYEPartyGames/actions/workflows/ci.yml/badge.svg)](https://github.com/sreeragsreenath/NYEPartyGames/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
 
 Team party games for your TV, with everyone's phone as a controller. One laptop runs it on your own Wi-Fi. Players need no account and no app, just a browser.
@@ -36,7 +38,7 @@ Any number of people can play. They join, type a name and take a selfie on their
 
 You need a laptop connected to the TV, phones on the same Wi-Fi, and [Node.js 24 or later](https://nodejs.org) on the laptop.
 
-1. Download `LocalhostPartyGames.zip` from the [latest release](https://github.com/sreeragsreenath/LocalhostPartyGames/releases/latest) and unzip it.
+1. Download `NYEPartyGames.zip` from the [latest release](https://github.com/sreeragsreenath/NYEPartyGames/releases/latest) and unzip it.
 2. Start it:
    - **Mac:** open Terminal, type `node` and a space, drag in `index.ts` from the `server` folder, and press Return.
    - **Windows:** double-click `start-windows.bat`. If Windows warns you, choose **More info**, then **Run anyway**. If the firewall asks, allow private networks.
@@ -47,8 +49,8 @@ The download is already built, so there is nothing else to install.
 ### With Git
 
 ```bash
-git clone https://github.com/sreeragsreenath/LocalhostPartyGames.git
-cd LocalhostPartyGames
+git clone https://github.com/sreeragsreenath/NYEPartyGames.git
+cd NYEPartyGames
 npm ci
 npm run build
 npm start

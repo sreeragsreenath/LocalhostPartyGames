@@ -10,6 +10,7 @@ const TYPES: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
   '.webp': 'image/webp',
   '.svg': 'image/svg+xml',
+  '.png': 'image/png',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
 };
@@ -111,8 +112,8 @@ export function createApp(root: string): Server {
 
   async function page(res: ServerResponse, path: string, local: boolean) {
     let file = path === '/' ? 'index.html' : path === '/phone' ? 'phone.html' : path.slice(1);
-    // Other devices only ever get the phone page, so the answers stay on the TV computer.
-    if (!local && !/^assets\/phone-[\w-]+\.(js|css)$/.test(file)) {
+    // Other devices only ever get the phone page and its icons, so the answers stay on the TV computer.
+    if (!local && !/^(assets\/phone-[\w-]+\.(js|css)|icon\.svg|touch-icon\.png)$/.test(file)) {
       if (extname(file) && file !== 'index.html' && file !== 'phone.html') return send(res, 404, 'Not found');
       file = 'phone.html';
     }

@@ -314,7 +314,7 @@ function screenContent(now: PhoneState): Child[] {
 function drawHeader(now: PhoneState) {
   document.body.className = now.team === 0 ? 'A' : now.team === 1 ? 'B' : '';
   const title = byId('h1');
-  const text = now.name ? now.name + (now.team === null ? '' : ` · ${now.teamNames[now.team]}`) : 'Party buzzer';
+  const text = now.name ? now.name + (now.team === null ? '' : ` · ${now.teamNames[now.team]}`) : 'NYE Party Games';
   if (title.dataset.drawn !== text) {
     title.dataset.drawn = text;
     const image = element('img', 'mypic') as HTMLImageElement;

@@ -19,6 +19,9 @@ beforeAll(async () => {
   await writeFile(join(root, 'phone.html'), 'the phone page');
   await writeFile(join(root, 'assets', 'tv-abc.js'), 'answers');
   await writeFile(join(root, 'assets', 'phone-abc.js'), 'phone code');
+  await writeFile(join(root, 'icon.svg'), 'icon');
+  await writeFile(join(root, 'touch-icon.png'), 'touch icon');
+  await writeFile(join(root, 'logo.svg'), 'logo');
   app = createApp(root);
   port = await listen(app, [0], '0.0.0.0');
   base = `http://127.0.0.1:${port}`;
@@ -123,6 +126,12 @@ describe('other devices', () => {
     expect((await fromElsewhere('/index.html')).body).toBe('the phone page');
     expect((await fromElsewhere('/assets/phone-abc.js')).body).toBe('phone code');
     expect((await fromElsewhere('/assets/tv-abc.js')).status).toBe(404);
+  });
+  it('get the icons for the phone page', async () => {
+    expect((await fromElsewhere('/icon.svg')).body).toBe('icon');
+    expect((await fromElsewhere('/touch-icon.png')).body).toBe('touch icon');
+    expect((await fromElsewhere('/logo.svg')).status).toBe(404);
+    expect((await fetch(`${base}/touch-icon.png`)).headers.get('content-type')).toBe('image/png');
   });
   it('cannot act as the TV, but can play', async () => {
     expect((await fromElsewhere('/api/host', 'POST', '{}')).status).toBe(403);

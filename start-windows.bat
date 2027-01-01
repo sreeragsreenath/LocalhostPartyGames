@@ -1,5 +1,5 @@
 @echo off
-title Localhost party games
+title NYE Party Games
 cd /d "%~dp0"
 node -e "process.exit(parseInt(process.versions.node) >= 24 ? 0 : 1)" 2>nul
 if errorlevel 1 (

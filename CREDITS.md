@@ -45,6 +45,10 @@ Each keeps its original license, and the adapted versions of share-alike photos 
 
 The 3D emoji in `web/public/fx/` and `web/public/img/` appear to come from [Fluent Emoji](https://github.com/microsoft/fluentui-emoji), copyright Microsoft Corporation, MIT license.
 
+## Logo
+
+Drawn for this project and covered by the MIT license. Its lettering is Bowlby One.
+
 ## Code and fonts
 
 - [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator), copyright 2009 Kazuhiko Arase, MIT license. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
