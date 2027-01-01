@@ -64,12 +64,12 @@ Open the folder in [Claude Code](https://claude.com/claude-code) and say **"Set 
 
 Run the game on the laptop and send the laptop's screen to the TV. An HDMI cable is the most reliable way, with the least delay.
 
-| How                     | Steps                                                                                                                                                                   |
-| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **HDMI cable**          | Connect the laptop to the TV, with a USB-C to HDMI adapter if it has no HDMI port. Pick that HDMI input with the TV remote.                                             |
-| **Mac, wireless**       | For an Apple TV or a TV with AirPlay: open **Control Center** in the menu bar, choose **Screen Mirroring**, then your TV.                                               |
-| **Windows, wireless**   | For a TV with Miracast: press **Windows + K**, then choose your TV. Some TVs need screen mirroring turned on first.                                                     |
-| **Chrome, wireless**    | For a Chromecast or a TV with Google Cast: open the **⋮** menu, choose **Cast, save, and share**, then **Cast**. Pick your TV, and under **Sources** pick **Cast tab**. |
+| How                   | Steps                                                                                                                                                                   |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **HDMI cable**        | Connect the laptop to the TV, with a USB-C to HDMI adapter if it has no HDMI port. Pick that HDMI input with the TV remote.                                             |
+| **Mac, wireless**     | For an Apple TV or a TV with AirPlay: open **Control Center** in the menu bar, choose **Screen Mirroring**, then your TV.                                               |
+| **Windows, wireless** | For a TV with Miracast: press **Windows + K**, then choose your TV. Some TVs need screen mirroring turned on first.                                                     |
+| **Chrome, wireless**  | For a Chromecast or a TV with Google Cast: open the **⋮** menu, choose **Cast, save, and share**, then **Cast**. Pick your TV, and under **Sources** pick **Cast tab**. |
 
 Then fill the TV:
 
