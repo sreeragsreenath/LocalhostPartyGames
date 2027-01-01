@@ -37,7 +37,6 @@ export interface State {
   shuffles: number;
   faces: Record<string, string>;
   effects: boolean;
-  muted: boolean;
   music: 0 | 1 | 2;
   phoneVoting: boolean;
 }
@@ -60,15 +59,18 @@ const freshState = (): State => ({
   shuffles: 0,
   faces: {},
   effects: true,
-  muted: false,
   music: 2,
   phoneVoting: true,
 });
 
 function load(): State {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORE) ?? 'null') as Partial<State> | null;
-    if (saved?.teams?.length === 2) return { ...freshState(), ...saved };
+    const saved = JSON.parse(localStorage.getItem(STORE) ?? 'null') as (Partial<State> & { muted?: boolean }) | null;
+    if (saved?.teams?.length === 2) {
+      // Up to 0.2.0, one Mute button turned off both.
+      const { muted, ...rest } = saved;
+      return { ...freshState(), ...rest, ...(muted ? { music: 0, effects: false } : {}) };
+    }
   } catch {
     // Unreadable data is the same as no data.
   }
@@ -87,8 +89,8 @@ export function save() {
 
 /** Starts over, but keeps the sound and voting settings. */
 export function resetEverything() {
-  const { effects, muted, music, phoneVoting } = state;
-  state = { ...freshState(), effects, muted, music, phoneVoting };
+  const { effects, music, phoneVoting } = state;
+  state = { ...freshState(), effects, music, phoneVoting };
   save();
 }
 

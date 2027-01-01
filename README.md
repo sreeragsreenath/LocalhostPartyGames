@@ -60,6 +60,28 @@ npm start
 
 Open the folder in [Claude Code](https://claude.com/claude-code) and say **"Set up and start the party games"**. To update later, say **"Update the party games"**. Claude follows the steps in [CLAUDE.md](CLAUDE.md).
 
+## Show it on the TV
+
+Run the game on the laptop and send the laptop's screen to the TV. An HDMI cable is the most reliable way, with the least delay.
+
+| How                     | Steps                                                                                                                                                                   |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **HDMI cable**          | Connect the laptop to the TV, with a USB-C to HDMI adapter if it has no HDMI port. Pick that HDMI input with the TV remote.                                             |
+| **Mac, wireless**       | For an Apple TV or a TV with AirPlay: open **Control Center** in the menu bar, choose **Screen Mirroring**, then your TV.                                               |
+| **Windows, wireless**   | For a TV with Miracast: press **Windows + K**, then choose your TV. Some TVs need screen mirroring turned on first.                                                     |
+| **Chrome, wireless**    | For a Chromecast or a TV with Google Cast: open the **⋮** menu, choose **Cast, save, and share**, then **Cast**. Pick your TV, and under **Sources** pick **Cast tab**. |
+
+Then fill the TV:
+
+1. Click **Full screen** on the start page or in the game menu. Press **Esc** to leave.
+2. If the button does nothing, use the browser's own shortcut: **Control + Command + F** on a Mac, or **F11** on Windows and Linux.
+3. If the edges are cut off, set the TV's picture size to **Just Scan**, **Screen Fit** or **16:9**. The name depends on the TV.
+
+- **Mirror the screen instead of extending it**, so the laptop and the TV show the same thing. On Windows, press **Windows + P** and choose **Duplicate**. On a Mac, use **System Settings > Displays**.
+- **Sound** should come from the TV. If it doesn't, choose the TV as the sound output on the laptop.
+- **Use one game page.** Don't also open the address in the TV's own browser: other devices only get the phone page.
+- **Keep the laptop awake.** Plug it in and leave the lid open.
+
 ## Play
 
 1. The game opens in the laptop's browser. Press **Full screen**.

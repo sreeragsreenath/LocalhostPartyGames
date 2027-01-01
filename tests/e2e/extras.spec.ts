@@ -108,19 +108,62 @@ test('the practice countdown runs its last ten seconds', async ({ party }) => {
   await expect(tv.locator('#cn')).toHaveText('Happy New Year 2030!');
 });
 
+test('music and sound have their own buttons on every screen', async ({ party }) => {
+  const { tv } = party;
+  await party.openTv();
+  const screens = tv.locator('main > section');
+  expect(await screens.count()).toBe(9);
+  for (const screen of await screens.all()) {
+    await expect(screen.locator('.mus')).toHaveCount(1);
+    await expect(screen.locator('.snd')).toHaveCount(1);
+  }
+  const music = tv.locator('#start .mus');
+  const sound = tv.locator('#start .snd');
+  await expect(music).toHaveText('Music: loud');
+  await expect(sound).toHaveText('Sound: on');
+  await sound.click();
+  await expect(sound).toHaveText('Sound: off');
+  await expect(music).toHaveText('Music: loud');
+  for (const level of ['quiet', 'off', 'loud', 'quiet']) {
+    await music.click();
+    await expect(music).toHaveText(`Music: ${level}`);
+  }
+  await expect(sound).toHaveText('Sound: off');
+
+  // The M key turns everything off, then puts it back as it was.
+  await tv.keyboard.press('m');
+  await expect(music).toHaveText('Music: off');
+  await expect(sound).toHaveText('Sound: off');
+  await tv.keyboard.press('m');
+  await expect(music).toHaveText('Music: quiet');
+  await expect(sound).toHaveText('Sound: off');
+});
+
 test('sound and voting settings are kept', async ({ party }) => {
   const { tv } = party;
   await party.openTv();
   await party.play();
-  await tv.keyboard.press('m');
-  await expect(tv.locator('#hub .mut')).toHaveText('Unmute');
-  await tv.locator('.mus').click();
-  await expect(tv.locator('.mus')).toHaveText('Music: quiet');
-  await tv.locator('.snd').click();
+  await tv.locator('#hub .mus').click();
+  await tv.locator('#hub .snd').click();
   await tv.locator('.jtog').click();
   await tv.reload();
-  await expect(tv.locator('#hub .mut')).toHaveText('Unmute');
-  await expect(tv.locator('.mus')).toHaveText('Music: quiet');
-  await expect(tv.locator('.snd')).toHaveText('Effects: off');
+  await expect(tv.locator('#hub .mus')).toHaveText('Music: quiet');
+  await expect(tv.locator('#hub .snd')).toHaveText('Sound: off');
   await expect(tv.locator('.jtog')).toHaveText('Phone voting: off');
+});
+
+test('a TV that was muted in an older version stays silent', async ({ party }) => {
+  const { tv } = party;
+  await party.openTv();
+  await party.addBots(['Leo', 'Ana']);
+  await party.shuffle();
+  await tv.evaluate(() => {
+    const key = 'localhost-party-games';
+    const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+    localStorage.setItem(key, JSON.stringify({ ...saved, muted: true }));
+  });
+  await tv.reload();
+  await expect(tv.locator('#start .mus')).toHaveText('Music: off');
+  await expect(tv.locator('#start .snd')).toHaveText('Sound: off');
+  await expect(tv.locator('#start')).toContainText('Leo');
 });

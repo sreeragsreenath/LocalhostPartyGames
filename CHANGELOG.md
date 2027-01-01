@@ -2,6 +2,11 @@
 
 Versions follow [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+- Separate Music and Sound buttons on every screen, in place of Mute. The M key still turns both off and on.
+- README: how to show the game on a TV in full screen.
+
 ## 0.2.0 - 2027-01-01
 
 - New name: NYE Party Games, which was LocalhostPartyGames. Saved players and scores carry over.

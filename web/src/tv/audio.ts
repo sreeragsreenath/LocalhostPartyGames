@@ -11,7 +11,7 @@ let musicGain: GainNode | undefined;
 let noise: AudioBuffer | undefined;
 
 const VOLUMES = [0.0001, 0.22, 0.5] as const;
-const volume = () => (state.muted ? 0.0001 : VOLUMES[state.music]);
+const volume = () => VOLUMES[state.music];
 
 /** Browsers allow sound only after a click or key press. */
 function wake() {
@@ -25,7 +25,7 @@ function wake() {
 
 /** Plays notes one after another. `slide` bends each note to that share of its pitch. */
 export function tone(notes: number[], length: number, type: OscillatorType = 'triangle', slide = 0) {
-  if (!state.effects || state.muted) return;
+  if (!state.effects) return;
   wake();
   const audio = context;
   if (!audio) return;
@@ -48,7 +48,7 @@ export function tone(notes: number[], length: number, type: OscillatorType = 'tr
 
 /** Turns the music down for a moment, so an effect stands out. */
 function duck(seconds: number) {
-  if (!musicGain || !context || state.muted || !state.music) return;
+  if (!musicGain || !context || !state.music) return;
   const now = context.currentTime;
   musicGain.gain.cancelScheduledValues(now);
   musicGain.gain.setTargetAtTime(volume() * 0.35, now, 0.03);
@@ -170,7 +170,7 @@ function scheduleMusic() {
     musicGain.gain.value = volume();
     musicGain.connect(context.createDynamicsCompressor()).connect(context.destination);
   }
-  if (state.muted || !state.music || document.hidden || context.state !== 'running') {
+  if (!state.music || document.hidden || context.state !== 'running') {
     playing = null;
     return;
   }
@@ -198,44 +198,45 @@ function applyVolume() {
 }
 
 function drawButtons() {
-  for (const button of all('.mut')) {
-    button.textContent = state.muted ? 'Unmute' : 'Mute';
-    button.setAttribute('aria-pressed', String(state.muted));
-  }
   for (const button of all('.mus')) button.textContent = `Music: ${['off', 'quiet', 'loud'][state.music]}`;
-  for (const button of all('.snd')) button.textContent = `Effects: ${state.effects ? 'on' : 'off'}`;
+  for (const button of all('.snd')) button.textContent = `Sound: ${state.effects ? 'on' : 'off'}`;
 }
 
-function toggleMute() {
-  state.muted = !state.muted;
+/** What the M key turned off, so that it can turn the same things on again. */
+let silenced: { music: 0 | 1 | 2; effects: boolean } | undefined;
+
+function change(settings: { music?: 0 | 1 | 2; effects?: boolean }) {
+  Object.assign(state, settings);
   save();
   drawButtons();
   applyVolume();
 }
 
+/** The M key: everything off, or back to how it was. */
+function toggleAll() {
+  if (state.music || state.effects) {
+    silenced = { music: state.music, effects: state.effects };
+    change({ music: 0, effects: false });
+  } else change(silenced ?? { music: 2, effects: true });
+}
+
 export function setUpAudio() {
-  for (const button of all('.mut')) button.onclick = toggleMute;
   for (const button of all('.mus')) {
     button.onclick = () => {
       // Loud, quiet, off, and loud again.
-      state.music = ((state.music + 2) % 3) as 0 | 1 | 2;
-      save();
-      drawButtons();
-      applyVolume();
+      change({ music: ((state.music + 2) % 3) as 0 | 1 | 2 });
     };
   }
   for (const button of all('.snd')) {
     button.onclick = () => {
-      state.effects = !state.effects;
-      save();
-      drawButtons();
+      change({ effects: !state.effects });
       tone([660], 0.1);
     };
   }
   addEventListener('keydown', (event) => {
     const typing = /INPUT|TEXTAREA/.test((event.target as HTMLElement).tagName);
     if (event.key.toLowerCase() !== 'm' || event.repeat || typing) return;
-    if (!event.ctrlKey && !event.metaKey && !event.altKey) toggleMute();
+    if (!event.ctrlKey && !event.metaKey && !event.altKey) toggleAll();
   });
   for (const type of ['pointerup', 'keydown', 'touchend']) addEventListener(type, wake, true);
   setInterval(scheduleMusic, 90);
